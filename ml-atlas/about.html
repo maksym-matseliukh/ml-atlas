@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Про проєкт — ML Atlas</title>
+  <meta name="description" content="Мета, методологія підбору алгоритмів, глосарій, відповіді на запитання, обмеження та використані технології навчального проєкту ML Atlas.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://YOUR-SUBDOMAIN.vercel.app/about.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / соцмережі -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ML Atlas">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Про проєкт — ML Atlas">
+  <meta property="og:description" content="Мета, методологія підбору алгоритмів, глосарій, відповіді на запитання, обмеження та використані технології навчального проєкту ML Atlas.">
+  <meta property="og:url" content="https://YOUR-SUBDOMAIN.vercel.app/about.html">
+  <meta property="og:image" content="https://YOUR-SUBDOMAIN.vercel.app/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ML Atlas: точки двох класів і межа рішення між ними">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Про проєкт — ML Atlas">
+  <meta name="twitter:description" content="Мета, методологія підбору алгоритмів, глосарій, відповіді на запитання, обмеження та використані технології навчального проєкту ML Atlas.">
+  <meta name="twitter:image" content="https://YOUR-SUBDOMAIN.vercel.app/assets/img/og-image.png">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/theme-init.js"></script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+  <a href="#main" class="sr-only z-50 rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Перейти до основного змісту</a>
+  <header class="sticky top-0 z-40 border-b border-stone-200 bg-stone-50/95 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95">
+    <div class="mx-auto w-full max-w-6xl px-4 flex h-16 items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2 rounded-lg font-serif text-xl font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300"><svg viewBox="0 0 32 32" class="h-8 w-8" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="fill-teal-700 dark:fill-teal-400"/><circle cx="10" cy="11" r="3" class="fill-white dark:fill-stone-950"/><circle cx="14" cy="17" r="3" class="fill-white dark:fill-stone-950"/><rect x="18" y="8" width="6" height="6" class="fill-amber-300 dark:fill-amber-700"/><path d="M6 26 L26 6" stroke-width="2" stroke-dasharray="3 3" class="stroke-white/80 dark:stroke-stone-950/70" fill="none"/></svg><span>ML Atlas</span></a>
+      <nav aria-label="Головна навігація" class="hidden lg:block">
+        <ul class="flex items-center gap-1">
+          <li><a href="index.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Головна</a></li>
+          <li><a href="catalog.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Каталог</a></li>
+          <li><a href="advisor.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Підбір алгоритму</a></li>
+          <li><a href="lab.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Лабораторія</a></li>
+          <li><a href="about.html" aria-current="page" class="block rounded-lg px-3 py-2 text-sm font-medium bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Про проєкт</a></li>
+          <li><a href="contacts.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Темна тема" class="rounded-lg border border-stone-300 p-2 hover:bg-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:border-stone-700 dark:hover:bg-stone-800">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 dark:hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg viewBox="0 0 24 24" class="hidden h-5 w-5 dark:block" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню" class="rounded-lg border border-stone-300 p-2 hover:bg-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:border-stone-700 dark:hover:bg-stone-800 lg:hidden">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden border-t border-stone-200 dark:border-stone-800 lg:hidden">
+      <ul class="mx-auto w-full max-w-6xl px-4 grid gap-1 py-3 sm:grid-cols-2">
+          <li><a href="index.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Головна</a></li>
+          <li><a href="catalog.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Каталог</a></li>
+          <li><a href="advisor.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Підбір алгоритму</a></li>
+          <li><a href="lab.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Лабораторія</a></li>
+          <li><a href="about.html" aria-current="page" class="block rounded-lg px-3 py-2.5 font-medium bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Про проєкт</a></li>
+          <li><a href="contacts.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="mx-auto w-full max-w-6xl px-4 py-10">
+      <h1 class="font-serif text-3xl font-bold sm:text-4xl">Про проєкт</h1>
+      <p class="mt-3 max-w-3xl text-lg text-stone-600 dark:text-stone-400">ML Atlas — навчальний MVP, який допомагає початківцям зрозуміти, які існують алгоритми машинного навчання, чим вони відрізняються і як обрати підхід до власної задачі.</p>
+
+      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div class="space-y-12">
+          <section id="method" aria-labelledby="method-title">
+            <h2 id="method-title" class="font-serif text-2xl font-bold sm:text-3xl">Як працює підбір алгоритму</h2>
+            <p class="mt-3 text-stone-600 dark:text-stone-400">Кожному алгоритму в каталозі присвоєно експертні оцінки від 1 до 5 за чотирма критеріями (швидкість, інтерпретованість, масштабованість, гнучкість) та діапазон розумного обсягу даних. Помічник обчислює зважену суму відповідності вашим вимогам:</p>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
+              <table class="w-full min-w-[28rem] text-left text-sm">
+                <caption class="sr-only">Складники оцінки та їхні ваги</caption>
+                <thead class="bg-stone-100 dark:bg-stone-900"><tr><th scope="col" class="p-3">Складник</th><th scope="col" class="p-3">Вага</th><th scope="col" class="p-3">Що перевіряється</th></tr></thead>
+                <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+                  <tr><th scope="row" class="p-3 font-medium">Обсяг даних</th><td class="p-3">3</td><td class="p-3">Чи потрапляє кількість рядків у діапазон алгоритму</td></tr>
+                  <tr><th scope="row" class="p-3 font-medium">Нелінійність</th><td class="p-3">2</td><td class="p-3">Гнучкість алгоритму проти складності залежностей</td></tr>
+                  <tr><th scope="row" class="p-3 font-medium">Зрозумілість</th><td class="p-3">2</td><td class="p-3">Інтерпретованість; чим нижчий пріоритет, тим менший вплив (при 1 усі алгоритми рівні)</td></tr>
+                  <tr><th scope="row" class="p-3 font-medium">Швидкість</th><td class="p-3">2</td><td class="p-3">Швидкість (для ≥ 100 000 рядків — ще й масштабованість); так само залежить від пріоритету</td></tr>
+                  <tr><th scope="row" class="p-3 font-medium">Багато ознак</th><td class="p-3">1,5 (якщо &gt; 50)</td><td class="p-3">Чи справляється алгоритм із високою розмірністю</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-stone-600 dark:text-stone-400">Результат — відсоток від 0 до 100. Це <strong>евристика для навчання</strong>, а не науково доведений рейтинг: на реальних даних алгоритми порівнюють крос-валідацією.</p>
+          </section>
+
+          <section aria-labelledby="faq-title">
+            <h2 id="faq-title" class="font-serif text-2xl font-bold sm:text-3xl">Часті запитання</h2>
+            <div class="mt-4 space-y-3">
+              <details class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900 group"><summary class="cursor-pointer rounded font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Чи надсилаються мої дані на сервер?</summary><p class="mt-2 text-stone-600 dark:text-stone-400">Ні. Сайт повністю працює у вашому браузері, серверної частини немає. Форма контактів — демонстраційна. У localStorage зберігається лише вибір теми оформлення.</p></details>
+              <details class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900 group"><summary class="cursor-pointer rounded font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Чому k-NN повільний на великих даних?</summary><p class="mt-2 text-stone-600 dark:text-stone-400">Він нічого не вчить заздалегідь: для кожного передбачення потрібно обчислити відстані до всіх збережених прикладів. Тому час передбачення зростає разом з обсягом даних.</p></details>
+              <details class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900 group"><summary class="cursor-pointer rounded font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Що означає «точність leave-one-out» у лабораторії?</summary><p class="mt-2 text-stone-600 dark:text-stone-400">Кожну точку по черзі прибирають із вибірки й класифікують за рештою. Частка правильних відповідей і є цією точністю. Вона дає уявлення про якість при поточних k та метриці.</p></details>
+              <details class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900 group"><summary class="cursor-pointer rounded font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Чому оцінки алгоритмів умовні?</summary><p class="mt-2 text-stone-600 dark:text-stone-400">Швидкість чи точність залежать від реалізації, даних і налаштувань. Оцінки в каталозі — узагальнені орієнтири для порівняння, а не вимірювання.</p></details>
+            </div>
+          </section>
+
+          <section aria-labelledby="limits-title">
+            <h2 id="limits-title" class="font-serif text-2xl font-bold sm:text-3xl">Обмеження та безпека</h2>
+            <ul class="mt-3 list-disc space-y-2 pl-5 text-stone-600 dark:text-stone-400">
+              <li>Це навчальний прототип без серверної частини та бази даних; платежів і облікових записів немає.</li>
+              <li>Увесь динамічний текст вставляється через <code class="rounded bg-stone-100 px-1 dark:bg-stone-800">textContent</code>, а не <code class="rounded bg-stone-100 px-1 dark:bg-stone-800">innerHTML</code>, що знижує ризик XSS.</li>
+              <li>У коді немає секретних ключів і паролів. Валідація форми на клієнті покращує зручність, але не замінює перевірку на сервері, якщо вона з'явиться.</li>
+              <li>Стилі Tailwind підключено через CDN: це зручно для навчання, але для промислового використання краще збирати CSS на етапі білду.</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="space-y-8" aria-label="Додаткова інформація">
+          <section aria-labelledby="stack-title" class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+            <h2 id="stack-title" class="font-serif text-xl font-bold">Технології</h2>
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-stone-600 dark:text-stone-400">
+              <li>HTML5, семантична розмітка</li>
+              <li>Tailwind CSS (CDN), режим dark:</li>
+              <li>JavaScript (ES-модулі), без фреймворків</li>
+              <li>Swiper — карусель на головній</li>
+              <li>Chart.js — радар-діаграма в каталозі</li>
+              <li>Canvas API — k-NN лабораторія</li>
+              <li>fetch + JSON — дані каталогу</li>
+              <li>GitHub Actions — тести й деплой</li>
+            </ul>
+          </section>
+          <section aria-labelledby="gloss-title" class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+            <h2 id="gloss-title" class="font-serif text-xl font-bold">Глосарій</h2>
+            <dl class="mt-3 space-y-3 text-sm">
+              <div><dt class="font-semibold">Ознака</dt><dd class="text-stone-600 dark:text-stone-400">Властивість об'єкта, що подається в модель (стовпець таблиці).</dd></div>
+              <div><dt class="font-semibold">Класифікація</dt><dd class="text-stone-600 dark:text-stone-400">Передбачення категорії: спам чи не спам.</dd></div>
+              <div><dt class="font-semibold">Регресія</dt><dd class="text-stone-600 dark:text-stone-400">Передбачення числа: ціна, температура.</dd></div>
+              <div><dt class="font-semibold">Кластеризація</dt><dd class="text-stone-600 dark:text-stone-400">Пошук груп у даних без заздалегідь відомих міток.</dd></div>
+              <div><dt class="font-semibold">Перенавчання</dt><dd class="text-stone-600 dark:text-stone-400">Модель запам'ятала шум навчальних даних і погано працює на нових.</dd></div>
+              <div><dt class="font-semibold">Гіперпараметр</dt><dd class="text-stone-600 dark:text-stone-400">Налаштування, яке задає людина до навчання, наприклад k.</dd></div>
+              <div><dt class="font-semibold">Крос-валідація</dt><dd class="text-stone-600 dark:text-stone-400">Перевірка якості на кількох розбиттях даних.</dd></div>
+              <div><dt class="font-semibold">Прокляття розмірності</dt><dd class="text-stone-600 dark:text-stone-400">Із зростанням кількості ознак відстані між точками втрачають сенс.</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="mt-16 border-t border-stone-200 dark:border-stone-800">
+    <div class="mx-auto w-full max-w-6xl px-4 grid gap-8 py-10 md:grid-cols-3">
+      <div>
+        <p class="font-serif text-lg font-bold">ML Atlas</p>
+        <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">Навчальний MVP-проєкт: інтерактивний довідник з алгоритмів машинного навчання. Не є комерційним сервісом.</p>
+      </div>
+      <nav aria-label="Навігація в підвалі">
+        <p class="font-semibold">Сторінки</p>
+        <ul class="mt-2 grid grid-cols-2 gap-1 text-sm">
+          <li><a href="index.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Головна</a></li>
+          <li><a href="catalog.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Каталог</a></li>
+          <li><a href="advisor.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Підбір алгоритму</a></li>
+          <li><a href="lab.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Лабораторія</a></li>
+          <li><a href="playground.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">k-NN лабораторія</a></li>
+          <li><a href="about.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Про проєкт</a></li>
+          <li><a href="contacts.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Контакти</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="font-semibold">Джерела та інструменти</p>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="https://scikit-learn.org/stable/" rel="noopener noreferrer" target="_blank" class="rounded underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Документація scikit-learn<span class="sr-only"> (відкриється в новій вкладці)</span></a></li>
+          <li><a href="about.html" class="rounded underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Методологія й обмеження</a></li>
+        </ul>
+        <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">Створено з використанням ШІ-інструментів; код перевірено й протестовано вручну.</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

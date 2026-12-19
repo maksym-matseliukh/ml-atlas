@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Atlas — алгоритми машинного навчання наочно</title>
+  <meta name="description" content="Інтерактивний довідник з алгоритмів машинного навчання: каталог, підбір алгоритму за вашою задачею та наочна k-NN лабораторія просто в браузері.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://YOUR-SUBDOMAIN.vercel.app/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / соцмережі -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ML Atlas">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="ML Atlas — алгоритми машинного навчання наочно">
+  <meta property="og:description" content="Інтерактивний довідник з алгоритмів машинного навчання: каталог, підбір алгоритму за вашою задачею та наочна k-NN лабораторія просто в браузері.">
+  <meta property="og:url" content="https://YOUR-SUBDOMAIN.vercel.app/">
+  <meta property="og:image" content="https://YOUR-SUBDOMAIN.vercel.app/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ML Atlas: точки двох класів і межа рішення між ними">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ML Atlas — алгоритми машинного навчання наочно">
+  <meta name="twitter:description" content="Інтерактивний довідник з алгоритмів машинного навчання: каталог, підбір алгоритму за вашою задачею та наочна k-NN лабораторія просто в браузері.">
+  <meta name="twitter:image" content="https://YOUR-SUBDOMAIN.vercel.app/assets/img/og-image.png">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <style>
+    .swiper-pagination-bullet { width: 10px; height: 10px; border-radius: 9999px; background: #78716c; opacity: .5; cursor: pointer; display: inline-block; margin: 0 4px; }
+    .swiper-pagination-bullet-active { background: #0f766e; opacity: 1; }
+    .dark .swiper-pagination-bullet-active { background: #2dd4bf; }
+    .swiper-button-disabled { opacity: .4; cursor: not-allowed; }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+  <a href="#main" class="sr-only z-50 rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Перейти до основного змісту</a>
+  <header class="sticky top-0 z-40 border-b border-stone-200 bg-stone-50/95 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95">
+    <div class="mx-auto w-full max-w-6xl px-4 flex h-16 items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2 rounded-lg font-serif text-xl font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300"><svg viewBox="0 0 32 32" class="h-8 w-8" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="fill-teal-700 dark:fill-teal-400"/><circle cx="10" cy="11" r="3" class="fill-white dark:fill-stone-950"/><circle cx="14" cy="17" r="3" class="fill-white dark:fill-stone-950"/><rect x="18" y="8" width="6" height="6" class="fill-amber-300 dark:fill-amber-700"/><path d="M6 26 L26 6" stroke-width="2" stroke-dasharray="3 3" class="stroke-white/80 dark:stroke-stone-950/70" fill="none"/></svg><span>ML Atlas</span></a>
+      <nav aria-label="Головна навігація" class="hidden lg:block">
+        <ul class="flex items-center gap-1">
+          <li><a href="index.html" aria-current="page" class="block rounded-lg px-3 py-2 text-sm font-medium bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Головна</a></li>
+          <li><a href="catalog.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Каталог</a></li>
+          <li><a href="advisor.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Підбір алгоритму</a></li>
+          <li><a href="lab.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Лабораторія</a></li>
+          <li><a href="about.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Про проєкт</a></li>
+          <li><a href="contacts.html" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Темна тема" class="rounded-lg border border-stone-300 p-2 hover:bg-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:border-stone-700 dark:hover:bg-stone-800">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 dark:hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg viewBox="0 0 24 24" class="hidden h-5 w-5 dark:block" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню" class="rounded-lg border border-stone-300 p-2 hover:bg-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:border-stone-700 dark:hover:bg-stone-800 lg:hidden">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden border-t border-stone-200 dark:border-stone-800 lg:hidden">
+      <ul class="mx-auto w-full max-w-6xl px-4 grid gap-1 py-3 sm:grid-cols-2">
+          <li><a href="index.html" aria-current="page" class="block rounded-lg px-3 py-2.5 font-medium bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Головна</a></li>
+          <li><a href="catalog.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Каталог</a></li>
+          <li><a href="advisor.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Підбір алгоритму</a></li>
+          <li><a href="lab.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Лабораторія</a></li>
+          <li><a href="about.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Про проєкт</a></li>
+          <li><a href="contacts.html" class="block rounded-lg px-3 py-2.5 font-medium hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="mx-auto w-full max-w-6xl px-4 grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-teal-800 dark:text-teal-300">Інтерактивний довідник</p>
+        <h1 class="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl">Алгоритми машинного навчання — наочно й без зайвої математики</h1>
+        <p class="mt-5 max-w-xl text-lg text-stone-600 dark:text-stone-400">Переглядайте каталог, дізнавайтеся, який алгоритм підійде для вашої задачі, і ставте експерименти з k-NN просто у браузері.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="advisor.html" class="inline-flex items-center justify-center rounded-lg bg-teal-700 px-5 py-2.5 font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:bg-teal-400 dark:text-stone-950 dark:hover:bg-teal-300 disabled:cursor-not-allowed disabled:opacity-50">Підібрати алгоритм</a>
+          <a href="playground.html" class="inline-flex items-center justify-center rounded-lg border border-stone-400 px-5 py-2.5 font-semibold hover:bg-stone-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:border-stone-600 dark:hover:bg-stone-800">Спробувати k-NN</a>
+        </div>
+      </div>
+      <div>
+        <svg viewBox="0 0 400 400" class="mx-auto w-full max-w-md" aria-hidden="true" focusable="false">
+        <rect x="4" y="4" width="392" height="392" rx="24" class="fill-white stroke-stone-200 dark:fill-stone-900 dark:stroke-stone-800" stroke-width="2"/>
+        <path d="M4 330 C 120 300, 150 230, 220 200 S 330 90, 396 60 L396 4 L4 4 Z" class="fill-teal-700/10 dark:fill-teal-400/10"/>
+        <path d="M4 330 C 120 300, 150 230, 220 200 S 330 90, 396 60" fill="none" stroke-width="3" stroke-dasharray="8 8" class="stroke-stone-500 dark:stroke-stone-400"/>
+        <circle cx="130.5" cy="173.5" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="100.3" cy="159.2" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="139.0" cy="78.1" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="109.9" cy="126.1" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="159.8" cy="154.7" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="88.4" cy="134.5" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="130.1" cy="144.6" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="158.8" cy="101.0" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="105.6" cy="127.8" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="94.4" cy="178.3" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="75.7" cy="168.9" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="99.2" cy="113.5" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="111.6" cy="152.9" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="147.6" cy="170.9" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="73.2" cy="146.3" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="81.4" cy="116.3" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="159.6" cy="186.4" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="95.8" cy="195.9" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="83.8" cy="172.4" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="159.4" cy="105.8" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="139.9" cy="123.1" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="86.9" cy="170.3" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="98.2" cy="183.4" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="93.8" cy="137.3" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="95.2" cy="185.6" r="7" class="fill-teal-700 dark:fill-teal-400"/><circle cx="151.6" cy="116.2" r="7" class="fill-teal-700 dark:fill-teal-400"/><rect x="243.1" y="213.6" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="282.0" y="249.0" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="293.2" y="245.3" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="257.6" y="236.2" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="253.2" y="311.8" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="243.1" y="233.1" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="265.6" y="293.6" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="302.3" y="241.6" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="227.1" y="325.7" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="274.6" y="266.4" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="312.8" y="325.3" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="263.1" y="184.7" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="283.3" y="279.6" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="255.9" y="220.0" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="218.1" y="293.6" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="306.7" y="249.4" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="293.5" y="212.0" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="225.2" y="236.0" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="300.1" y="274.1" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="313.6" y="222.8" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="264.3" y="295.6" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="312.4" y="320.4" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="242.2" y="260.8" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="261.8" y="307.5" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="240.1" y="237.0" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/><rect x="256.6" y="283.6" width="14" height="14" class="fill-amber-600 dark:fill-amber-400"/>
+        <path d="M205 188 l13 13 -13 13 -13 -13z" stroke-width="3" class="fill-rose-600 stroke-stone-900 dark:fill-rose-400 dark:stroke-stone-100"/>
+      </svg>
+      </div>
+    </section>
+
+    <section aria-label="Про проєкт у цифрах" class="mx-auto w-full max-w-6xl px-4">
+      <dl class="grid gap-4 sm:grid-cols-3">
+        <div class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><dd class="font-serif text-4xl font-bold text-teal-800 dark:text-teal-300"><span data-count="algorithms">13</span></dd><dt class="text-stone-600 dark:text-stone-400">алгоритмів у каталозі</dt></div>
+        <div class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><dd class="font-serif text-4xl font-bold text-teal-800 dark:text-teal-300">4</dd><dt class="text-stone-600 dark:text-stone-400">типи задач: класифікація, регресія, кластеризація, зменшення розмірності</dt></div>
+        <div class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><dd class="font-serif text-4xl font-bold text-teal-800 dark:text-teal-300">2</dd><dt class="text-stone-600 dark:text-stone-400">інтерактивні інструменти: підбір алгоритму та k-NN лабораторія</dt></div>
+      </dl>
+    </section>
+
+    <section class="mx-auto w-full max-w-6xl px-4 mt-16" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="font-serif text-2xl font-bold sm:text-3xl">Що тут можна робити</h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        <li class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+          <h3 class="font-serif text-xl font-bold">Вивчати каталог</h3>
+          <p class="mt-2 text-stone-600 dark:text-stone-400">Пошук, фільтри за типом задачі, переваги й обмеження, профіль кожного алгоритму на радар-діаграмі.</p>
+          <a href="catalog.html" class="mt-4 inline-block font-medium text-teal-800 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:text-teal-300">До каталогу →</a>
+        </li>
+        <li class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+          <h3 class="font-serif text-xl font-bold">Підбирати алгоритм</h3>
+          <p class="mt-2 text-stone-600 dark:text-stone-400">Вкажіть задачу, обсяг даних і пріоритети — отримайте рейтинг алгоритмів із поясненням «чому саме він».</p>
+          <a href="advisor.html" class="mt-4 inline-block font-medium text-teal-800 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:text-teal-300">Підібрати →</a>
+        </li>
+        <li class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+          <h3 class="font-serif text-xl font-bold">Експериментувати</h3>
+          <p class="mt-2 text-stone-600 dark:text-stone-400">Малюйте власні дані, змінюйте k і метрику та спостерігайте, як змінюється межа між класами.</p>
+          <a href="playground.html" class="mt-4 inline-block font-medium text-teal-800 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:text-teal-300">До лабораторії →</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mx-auto w-full max-w-6xl px-4 mt-16" aria-labelledby="featured-title">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2 id="featured-title" class="font-serif text-2xl font-bold sm:text-3xl">З чого почати</h2>
+        <div id="featured-controls" class="flex gap-2">
+          <button type="button" id="featured-prev" class="rounded-lg border border-stone-400 px-3 py-1.5 text-sm font-medium hover:bg-stone-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:border-stone-600 dark:hover:bg-stone-800" aria-label="Попередній алгоритм"><span aria-hidden="true">←</span></button>
+          <button type="button" id="featured-next" class="rounded-lg border border-stone-400 px-3 py-1.5 text-sm font-medium hover:bg-stone-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300 dark:border-stone-600 dark:hover:bg-stone-800" aria-label="Наступний алгоритм"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div id="featured-holder" class="mt-6">
+        <div id="featured-swiper" class="swiper">
+          <div id="featured-slides" class="swiper-wrapper"><p class="text-stone-600 dark:text-stone-400">Завантаження…</p></div>
+        </div>
+        <div id="featured-pagination" class="mt-4 flex justify-center"></div>
+      </div>
+      <noscript><p class="mt-4 text-stone-600 dark:text-stone-400">Для перегляду каруселі потрібен JavaScript. Повний список — у <a class="underline" href="catalog.html">каталозі</a>.</p></noscript>
+    </section>
+
+    <section class="mx-auto w-full max-w-6xl px-4 mt-16" aria-labelledby="steps-title">
+      <h2 id="steps-title" class="font-serif text-2xl font-bold sm:text-3xl">Як користуватися</h2>
+      <ol class="mt-6 grid gap-4 md:grid-cols-3">
+        <li class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><p class="font-serif text-3xl font-bold text-amber-700 dark:text-amber-400">1</p><h3 class="mt-2 font-semibold">Опишіть задачу</h3><p class="mt-1 text-stone-600 dark:text-stone-400">Що потрібно передбачити або знайти, скільки у вас даних і що важливіше: точність, швидкість чи зрозумілість.</p></li>
+        <li class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><p class="font-serif text-3xl font-bold text-amber-700 dark:text-amber-400">2</p><h3 class="mt-2 font-semibold">Порівняйте варіанти</h3><p class="mt-1 text-stone-600 dark:text-stone-400">Прочитайте, як працює кожен алгоритм, де він сильний і де підводить.</p></li>
+        <li class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><p class="font-serif text-3xl font-bold text-amber-700 dark:text-amber-400">3</p><h3 class="mt-2 font-semibold">Перевірте на практиці</h3><p class="mt-1 text-stone-600 dark:text-stone-400">Спробуйте k-NN на власних точках і переконайтеся, як параметри змінюють результат.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="mt-16 border-t border-stone-200 dark:border-stone-800">
+    <div class="mx-auto w-full max-w-6xl px-4 grid gap-8 py-10 md:grid-cols-3">
+      <div>
+        <p class="font-serif text-lg font-bold">ML Atlas</p>
+        <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">Навчальний MVP-проєкт: інтерактивний довідник з алгоритмів машинного навчання. Не є комерційним сервісом.</p>
+      </div>
+      <nav aria-label="Навігація в підвалі">
+        <p class="font-semibold">Сторінки</p>
+        <ul class="mt-2 grid grid-cols-2 gap-1 text-sm">
+          <li><a href="index.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Головна</a></li>
+          <li><a href="catalog.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Каталог</a></li>
+          <li><a href="advisor.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Підбір алгоритму</a></li>
+          <li><a href="lab.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Лабораторія</a></li>
+          <li><a href="playground.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">k-NN лабораторія</a></li>
+          <li><a href="about.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Про проєкт</a></li>
+          <li><a href="contacts.html" class="rounded underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Контакти</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="font-semibold">Джерела та інструменти</p>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="https://scikit-learn.org/stable/" rel="noopener noreferrer" target="_blank" class="rounded underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Документація scikit-learn<span class="sr-only"> (відкриється в новій вкладці)</span></a></li>
+          <li><a href="about.html" class="rounded underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-300">Методологія й обмеження</a></li>
+        </ul>
+        <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">Створено з використанням ШІ-інструментів; код перевірено й протестовано вручну.</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/home.js"></script>
+</body>
+</html>

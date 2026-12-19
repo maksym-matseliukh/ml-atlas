@@ -1,0 +1,56 @@
+name: CI/CD
+
+# Тести запускаються на кожен push і pull request.
+# Деплой на Vercel — лише для push у гілку main і лише після успішних тестів.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Тести
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Перевірка синтаксису JavaScript
+        run: |
+          for f in assets/js/*.js; do node --check "$f"; done
+
+      - name: Перевірка JSON-даних
+        run: node -e "for (const f of ['data/algorithms.json','data/lab.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('JSON коректний')"
+
+      - name: Unit-тести (node:test)
+        run: npm test
+
+  deploy:
+    name: Деплой на Vercel
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Встановлення Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Отримання налаштувань проєкту
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Збірка
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Публікація
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
